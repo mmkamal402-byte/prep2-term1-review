@@ -145,13 +145,17 @@ function hud() {
     const dd = Math.ceil((/* @__PURE__ */ new Date(S.exd + "T00:00:00") - /* @__PURE__ */ new Date()) / 864e5);
     if (dd >= 0) ex2 = `<span>📅 باقي ${dd} يوم على الامتحان</span>`;
   }
-  let cr = 0, wr = 0;
-  const sa = S.st[cur] || {};
-  for (const s in sa) {
-    cr += sa[s][0];
-    wr += sa[s][1] - sa[s][0];
-  }
-  $("hud").innerHTML = `<span style="background:#e6f7ec;color:#0a7a3a;border-radius:10px;padding:2px 8px;font-weight:700">✅ ${cr} صح</span><span style="background:#fdeaea;color:#c0392b;border-radius:10px;padding:2px 8px;font-weight:700">❌ ${wr} خطأ</span><span>🔥 ${live} يوم متتالي</span><span>${lv}</span><span>🎯 ${Math.min(n, GOAL)}/${GOAL} النهارده</span>` + ex2;
+  let cr = 0, wr = 0, fx = 0;
+  S.lq = S.lq || {};
+  D[cur].qs.forEach((q) => {
+    const z = S.lq[qid(q)];
+    if (!z) return;
+    if (z[0]) {
+      cr++;
+      if (z[1]) fx++;
+    } else wr++;
+  });
+  $("hud").innerHTML = `<span style="background:#e6f7ec;color:#0a7a3a;border-radius:10px;padding:2px 8px;font-weight:700">✅ ${cr} صح</span><span style="background:#fdeaea;color:#c0392b;border-radius:10px;padding:2px 8px;font-weight:700">❌ ${wr} خطأ</span><span style="background:#e8f0fe;color:#1a56c4;border-radius:10px;padding:2px 8px;font-weight:700">🔧 ${fx} اتصحّح</span><span>🔥 ${live} يوم متتالي</span><span>${lv}</span><span>🎯 ${Math.min(n, GOAL)}/${GOAL} النهارده</span>` + ex2;
   $("gp").style.width = Math.min(100, 100 * n / GOAL) + "%";
   const dn = dueList().length;
   $("sc").textContent = dn ? "(" + dn + ")" : "";
@@ -244,6 +248,9 @@ function rec(q, ok) {
   srUpd(q, ok);
   if (S.day.n == GOAL) setTimeout(() => toast("🎉 خلصت هدف النهارده! كمّل لو عايز"), 700);
   const k = qid(q);
+  S.lq = S.lq || {};
+  const pl = S.lq[k] || [0, 0];
+  S.lq[k] = [ok ? 1 : 0, pl[1] || (ok ? 0 : 1)];
   if (ok) delete S.w[k];
   else S.w[k] = 1;
   const a = S.st[cur] = S.st[cur] || {}, z = a[q.s] = a[q.s] || [0, 0];
