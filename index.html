@@ -370,8 +370,19 @@ function practice() {
     render();
     scrollTo(0, 0);
   };
+  const HOLD = mode == "pr", pend = [], tot = part.length;
+  let nd = 0;
+  const doneOne = () => {
+    nd++;
+    if (nd == tot) {
+      pend.splice(0).forEach((f) => f());
+    }
+  };
   document.querySelectorAll(".qc").forEach((c, n) => {
     const q = part[n], fb = c.querySelector(".fb");
+    const quick = (ok) => {
+      fb.innerHTML = `<div class="ans" style="${ok ? "" : "background:var(--badbg);border-color:var(--bad)"}">${ok ? "إجابة صحيحة ✓" : "إجابة خاطئة ✗"}<br><small>الإجابة الصحيحة والشرح هيظهروا بعد ما تخلّص كل أسئلة الصفحة (${tot})</small></div>`;
+    };
     const fbk = (ok, extra) => {
       fb.innerHTML = `<div class="ans ${en ? "en" : ""}" style="${ok ? "" : "background:var(--badbg);border-color:var(--bad)"}">${ok ? "إجابة صحيحة ✓ " + pick(OKM) : "إجابة خاطئة ✗ " + pick(NOM)}${extra || ""}${why(q)}</div>`;
     };
@@ -384,6 +395,7 @@ function practice() {
         r.style.display = "none";
         answered++;
         score++;
+        doneOne();
       };
     } else if (q.t == "f") {
       let done = 0;
@@ -394,13 +406,20 @@ function practice() {
         if (ok) score++;
         rec(q, ok);
         inp.disabled = true;
-        fbk(ok, ok ? "" : "<br>الإجابة: " + esc(q.a) + '<br><button class="btn ovr" style="margin-top:6px">إجابتي صحيحة بمعنى آخر</button>');
-        const o = fb.querySelector(".ovr");
-        if (o) o.onclick = () => {
-          score++;
-          rec(q, true);
-          fbk(true);
+        const full = () => {
+          fbk(ok, ok ? "" : "<br>الإجابة: " + esc(q.a) + '<br><button class="btn ovr" style="margin-top:6px">إجابتي صحيحة بمعنى آخر</button>');
+          const o = fb.querySelector(".ovr");
+          if (o) o.onclick = () => {
+            score++;
+            rec(q, true);
+            fbk(true);
+          };
         };
+        if (HOLD) {
+          quick(ok);
+          pend.push(full);
+          doneOne();
+        } else full();
       };
       c.querySelector(".ck").onclick = () => fin(check(inp.value, q.a));
       inp.onkeydown = (e) => {
@@ -413,16 +432,24 @@ function practice() {
         if (done) return;
         done = 1;
         const ok = q.t == "m" ? b.dataset.v == q.a : b.dataset.v == "1" == q.a;
-        c.querySelectorAll(".opt").forEach((x) => {
-          x.disabled = true;
-          const good = q.t == "m" ? x.dataset.v == q.a : x.dataset.v == "1" == q.a;
-          if (good) x.classList.add("ok");
-        });
+        const full = () => {
+          c.querySelectorAll(".opt").forEach((x) => {
+            const good = q.t == "m" ? x.dataset.v == q.a : x.dataset.v == "1" == q.a;
+            if (good) x.classList.add("ok");
+          });
+          fbk(ok, q.t == "t" ? q.e ? "<br>" + esc(q.e) : "" : ok ? "" : "<br>الصح: " + esc(q.a));
+        };
+        c.querySelectorAll(".opt").forEach((x) => x.disabled = true);
         if (!ok) b.classList.add("no");
+        else if (HOLD) b.classList.add("ok");
         answered++;
         if (ok) score++;
         rec(q, ok);
-        fbk(ok, q.t == "t" ? q.e ? "<br>" + esc(q.e) : "" : ok ? "" : "<br>الصح: " + esc(q.a));
+        if (HOLD) {
+          quick(ok);
+          pend.push(full);
+          doneOne();
+        } else full();
       });
     }
   });
