@@ -33,9 +33,9 @@ function show(){
   R.students.forEach(function(s){
    var tot=0,ok=0;s.subjects.forEach(function(x){tot+=x.n;ok+=x.ok});
    h+='<div class="card"><div class="nm">'+esc(s.student)+'</div><div class="sub">آخر دخول: '+ago(s.last_seen)+'</div><div class="row"><div class="kp"><b>'+fmt(s.secs_today)+'</b>النهارده</div><div class="kp"><b>'+fmt(s.secs_7d)+'</b>آخر 7 أيام</div><div class="kp"><b>'+tot+'</b>سؤال'+(tot?' · '+Math.round(ok/tot*100)+'%':'')+'</div></div>';
-   h+='<table style="width:100%;border-collapse:collapse;text-align:center;font-size:15px;margin-bottom:8px"><tr style="color:#64748b;font-size:13px"><td style="text-align:right">المادة</td><td>حلّ</td><td>✔ صح</td><td>✘ خطأ</td><td>النسبة</td></tr>';
+   h+='<table style="width:100%;border-collapse:collapse;text-align:center;font-size:15px;margin-bottom:8px"><tr style="color:#64748b;font-size:12px"><td style="text-align:right">المادة (أسئلة مختلفة)</td><td>حلّ</td><td>✔ صح</td><td>✘ لسه غلط</td><td>النسبة</td></tr>';
    s.subjects.forEach(function(x){var p=Math.round(x.ok/x.n*100);h+='<tr style="border-top:1px solid #e2e8f0"><td style="text-align:right;padding:7px 0">'+esc(x.subj)+'</td><td>'+x.n+'</td><td style="color:#16a34a">'+x.ok+'</td><td style="color:#dc2626">'+(x.n-x.ok)+'</td><td style="color:'+col(p)+';font-weight:700">'+p+'%</td></tr>'});
-   h+='<tr style="border-top:2px solid #0d9488;font-weight:700"><td style="text-align:right;padding:7px 0">الإجمالي</td><td>'+tot+'</td><td style="color:#16a34a">'+ok+'</td><td style="color:#dc2626">'+(tot-ok)+'</td><td>'+(tot?Math.round(ok/tot*100):0)+'%</td></tr></table>';
+   h+='<tr style="border-top:2px solid #0d9488;font-weight:700"><td style="text-align:right;padding:7px 0">الإجمالي</td><td>'+tot+'</td><td style="color:#16a34a">'+ok+'</td><td style="color:#dc2626">'+(tot-ok)+'</td><td>'+(tot?Math.round(ok/tot*100):0)+'%</td></tr></table><div class="sub">كل سؤال بيتعدّ مرة واحدة حسب آخر إجابة · إجمالي المحاولات: '+s.subjects.reduce(function(a,x){return a+(+x.tries||0)},0)+'</div>';
    var mx=Math.max.apply(null,s.daily.map(function(d){return d.secs}).concat([1]));
    h+='<div class="sub">وقت المذاكرة آخر 14 يوم</div><div class="ch">'+s.daily.map(function(d){return'<div title="'+d.day+' · '+fmt(d.secs)+'" style="height:'+Math.max(4,d.secs/mx*100)+'%"></div>'}).join("")+'</div></div>'});
  }else{
@@ -43,7 +43,7 @@ function show(){
   h+='<div class="f"><select id="fs"><option value="">كل الطلاب</option>'+names.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><select id="fj"><option value="">كل المواد</option>'+Object.keys(subs).map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select></div><div class="card" id="wl"></div>';
  }
  $("m").innerHTML=h;
- if(tab){var upd=function(){var a=$("fs").value,b=$("fj").value,l=R.wrong.filter(function(w){return(!a||w.student==a)&&(!b||w.subj==b)});$("wl").innerHTML=l.length?l.map(function(w){return'<div class="w">'+esc(w.qtext)+'<div class="a">✔ '+esc(w.qans)+'</div><div class="m">'+esc(w.student)+' · '+esc(w.subj)+' · '+esc(w.sec)+' · '+ago(w.ts)+'</div></div>'}).join(""):"مفيش أخطاء."};$("fs").onchange=$("fj").onchange=upd;upd()}
+ if(tab){var upd=function(){var a=$("fs").value,b=$("fj").value,l=R.wrong.filter(function(w){return(!a||w.student==a)&&(!b||w.subj==b)});$("wl").innerHTML=l.length?l.map(function(w){return'<div class="w">'+esc(w.qtext)+'<div class="a">✔ '+esc(w.qans)+'</div><div class="m">'+(w.fixed?'✔ اتصلّح · ':'✘ لسه غلط · ')+'غلط '+w.times_wrong+' مرة من '+w.tries+' · '+esc(w.student)+' · '+esc(w.subj)+' · '+esc(w.sec)+' · '+ago(w.ts)+'</div></div>'}).join(""):"مفيش أخطاء."};$("fs").onchange=$("fj").onchange=upd;upd()}
 }
 function enter(p){load(p).then(function(r){R=r;try{sessionStorage.setItem("dp",p)}catch(e){}$("rf").style.display="";show()}).catch(function(){$("er").textContent="كلمة المرور غلط";try{sessionStorage.removeItem("dp")}catch(e){}})}
 $("go").onclick=function(){enter($("pw").value)};$("pw").onkeydown=function(e){if(e.key=="Enter")enter($("pw").value)};
