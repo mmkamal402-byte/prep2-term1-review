@@ -350,6 +350,9 @@ function practice() {
     $("again").onclick = start;
     return;
   }
+  try {
+    if (mode == "pr") localStorage.setItem("p2t1_pos", JSON.stringify({ c: cur, i, ids: list.map(qid), t: Date.now(), s: score, a: answered }));
+  } catch (e) {}
   const part = list.slice(i * P, i * P + P), lab = { m: "اختيار من متعدد", t: "صح أو خطأ", f: "أكمل", a: "اكتب ثم اكشف الإجابة" };
   const cards = part.map((q, n) => {
     let body = "";
@@ -706,8 +709,28 @@ $("thm").onclick = () => {
   sv();
 };
 hud();
-secs();
-start();
+try {
+  const ps = JSON.parse(localStorage.getItem("p2t1_pos") || "null");
+  if (ps && D[ps.c] && Date.now() - ps.t < 6 * 36e5) cur = ps.c;
+  secs();
+  tabs();
+  hud();
+  const byId = {};
+  if (ps && ps.c == cur && Date.now() - ps.t < 6 * 36e5) {
+    D[cur].qs.forEach((q) => byId[qid(q)] = q);
+    const L = ps.ids.map((x) => byId[x]).filter(Boolean);
+    if (L.length == ps.ids.length && ps.i > 0 && ps.i * 10 < L.length) {
+      mode = "pr";
+      list = L;
+      i = ps.i;
+      score = ps.s || 0;
+      answered = ps.a || 0;
+      render();
+    } else start();
+  } else start();
+} catch (e) {
+  start();
+}
 $("boot").style.display = "none";
 </script>
 <script>
