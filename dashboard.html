@@ -27,7 +27,7 @@ function fmt(s){s=+s||0;var h=Math.floor(s/3600),m=Math.round(s%3600/60);return 
 function ago(t){var d=(Date.now()-new Date(t))/6e4;if(d<2)return"دلوقتي";if(d<60)return"من "+Math.round(d)+" دقيقة";if(d<1440)return"من "+Math.round(d/60)+" ساعة";return"من "+Math.round(d/1440)+" يوم"}
 function col(p){return p>=80?"#16a34a":p>=60?"#f59e0b":"#dc2626"}
 function show(){
- var h='<div class="tab"><button class="'+(tab?'':'on')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab?'on':'')+'" onclick="tab=1;show()">الأخطاء</button></div>';
+ var h='<div class="tab"><button class="'+(tab==0?'on':'')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab==1?'on':'')+'" onclick="tab=1;show()">الأخطاء</button><button class="'+(tab==2?'on':'')+'" onclick="tab=2;show()">المحلولة</button></div>';
  if(!tab){
   if(!R.students.length)h+='<div class="card">لسه مفيش طلاب دخلوا.</div>';
   R.students.forEach(function(s){
@@ -39,11 +39,11 @@ function show(){
    var mx=Math.max.apply(null,s.daily.map(function(d){return d.secs}).concat([1]));
    h+='<div class="sub">وقت المذاكرة آخر 14 يوم</div><div class="ch">'+s.daily.map(function(d){return'<div title="'+d.day+' · '+fmt(d.secs)+'" style="height:'+Math.max(4,d.secs/mx*100)+'%"></div>'}).join("")+'</div></div>'});
  }else{
-  var names=R.students.map(function(s){return s.student}),subs={};R.wrong.forEach(function(w){subs[w.subj]=1});
+  var SRC=tab==2?R.solved:R.wrong;var names=R.students.map(function(s){return s.student}),subs={};SRC.forEach(function(w){subs[w.subj]=1});
   h+='<div class="f"><select id="fs"><option value="">كل الطلاب</option>'+names.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><select id="fj"><option value="">كل المواد</option>'+Object.keys(subs).map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select></div><div class="card" id="wl"></div>';
  }
  $("m").innerHTML=h;
- if(tab){var upd=function(){var a=$("fs").value,b=$("fj").value,l=R.wrong.filter(function(w){return(!a||w.student==a)&&(!b||w.subj==b)});$("wl").innerHTML=l.length?l.map(function(w){return'<div class="w">'+esc(w.qtext)+'<div class="a">✔ '+esc(w.qans)+'</div><div class="m">'+(w.fixed?'✔ اتصلّح · ':'✘ لسه غلط · ')+'غلط '+w.times_wrong+' مرة من '+w.tries+' · '+esc(w.student)+' · '+esc(w.subj)+' · '+esc(w.sec)+' · '+ago(w.ts)+'</div></div>'}).join(""):"مفيش أخطاء."};$("fs").onchange=$("fj").onchange=upd;upd()}
+ if(tab){var upd=function(){var a=$("fs").value,b=$("fj").value,l=SRC.filter(function(w){return(!a||w.student==a)&&(!b||w.subj==b)});$("wl").innerHTML=l.length?l.map(function(w){return'<div class="w">'+esc(w.qtext)+'<div class="a">✔ '+esc(w.qans)+'</div><div class="m">'+((tab==2?w.ok:w.fixed)?(tab==2?'✔ صح · ':'✔ اتصلّح · '):'✘ لسه غلط · ')+(w.times_wrong?'غلط '+w.times_wrong+' مرة من '+w.tries:'محاولات: '+w.tries)+' · '+esc(w.student)+' · '+esc(w.subj)+' · '+esc(w.sec)+' · '+ago(w.ts)+'</div></div>'}).join(""):"مفيش أسئلة."};$("fs").onchange=$("fj").onchange=upd;upd()}
 }
 function enter(p){load(p).then(function(r){R=r;try{sessionStorage.setItem("dp",p)}catch(e){}$("rf").style.display="";show()}).catch(function(){$("er").textContent="كلمة المرور غلط";try{sessionStorage.removeItem("dp")}catch(e){}})}
 $("go").onclick=function(){enter($("pw").value)};$("pw").onkeydown=function(e){if(e.key=="Enter")enter($("pw").value)};
