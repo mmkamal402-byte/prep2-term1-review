@@ -146,10 +146,10 @@ function hud() {
     if (dd >= 0) ex2 = `<span>📅 باقي ${dd} يوم على الامتحان</span>`;
   }
   let cr = 0, wr = 0;
-  for (const k in S.st) for (const s in S.st[k]) {
-    const z = S.st[k][s];
-    cr += z[0];
-    wr += z[1] - z[0];
+  const sa = S.st[cur] || {};
+  for (const s in sa) {
+    cr += sa[s][0];
+    wr += sa[s][1] - sa[s][0];
   }
   $("hud").innerHTML = `<span style="background:#e6f7ec;color:#0a7a3a;border-radius:10px;padding:2px 8px;font-weight:700">✅ ${cr} صح</span><span style="background:#fdeaea;color:#c0392b;border-radius:10px;padding:2px 8px;font-weight:700">❌ ${wr} خطأ</span><span>🔥 ${live} يوم متتالي</span><span>${lv}</span><span>🎯 ${Math.min(n, GOAL)}/${GOAL} النهارده</span>` + ex2;
   $("gp").style.width = Math.min(100, 100 * n / GOAL) + "%";
@@ -286,6 +286,7 @@ function tabs() {
   $("tabs").innerHTML = Object.keys(D).map((k) => `<button class="tab ${k == cur ? "on" : ""}" data-k="${k}">${D[k].name}<small>${D[k].qs.length} سؤال</small></button>`).join("");
   document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
     cur = b.dataset.k;
+    hud();
     $("srch").value = "";
     secs();
     start();
