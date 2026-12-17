@@ -145,7 +145,13 @@ function hud() {
     const dd = Math.ceil((/* @__PURE__ */ new Date(S.exd + "T00:00:00") - /* @__PURE__ */ new Date()) / 864e5);
     if (dd >= 0) ex2 = `<span>📅 باقي ${dd} يوم على الامتحان</span>`;
   }
-  $("hud").innerHTML = `<span>🔥 ${live} يوم متتالي</span><span>${lv}</span><span>🎯 ${Math.min(n, GOAL)}/${GOAL} النهارده</span>` + ex2;
+  let cr = 0, wr = 0;
+  for (const k in S.st) for (const s in S.st[k]) {
+    const z = S.st[k][s];
+    cr += z[0];
+    wr += z[1] - z[0];
+  }
+  $("hud").innerHTML = `<span style="background:#e6f7ec;color:#0a7a3a;border-radius:10px;padding:2px 8px;font-weight:700">✅ ${cr} صح</span><span style="background:#fdeaea;color:#c0392b;border-radius:10px;padding:2px 8px;font-weight:700">❌ ${wr} خطأ</span><span>🔥 ${live} يوم متتالي</span><span>${lv}</span><span>🎯 ${Math.min(n, GOAL)}/${GOAL} النهارده</span>` + ex2;
   $("gp").style.width = Math.min(100, 100 * n / GOAL) + "%";
   const dn = dueList().length;
   $("sc").textContent = dn ? "(" + dn + ")" : "";
