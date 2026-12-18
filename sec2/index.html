@@ -225,21 +225,49 @@ function pickVoice(){
   }catch(e){return null}
 }
 try{speechSynthesis.onvoiceschanged=()=>{_V=pickVoice()}}catch(e){}
+const AUD = {"-ing or -ed form": "999e3ede", "a living pterodactyl": "fab471ed", "a rhetorical question": "241e5609", "a sketchbook": "36f7e7b9", "accala": "9ec3263b", "although": "94ede22f", "as a result, because of": "d6ef5bbc", "because": "cc70865f", "choosing": "8456dd72", "daily gazette": "717de326", "edward malone": "1baf91c9", "esmeralda": "34f765e5", "fort challenger": "308a8f1e", "gomez": "d7180fd2", "his rifle": "93b342ca", "iguanodons": "1047d64b", "justify - reason - evidence": "e27e5a4c", "lake gladys": "0fd64024", "lord john roxton": "374d9f20", "making healthier online choices": "f07b3ba0", "maple white": "bba0ebc8", "maretas": "82516101", "mcardle": "5668a8d8", "pedro lopez": "2827997a", "professor challenger": "d98218e6", "professor summerlee": "bdf7d09e", "she used to be shy.": "7b7e612c", "the accala": "6fa15c6b", "the zoological institute": "ad204604", "the ape-men": "b9c279ca", "the explorers with rifles": "cc0fcbec", "william potts": "edd0f251", "zambo": "daa1c534", "a small part is resold": "f320eaed", "a sufficient amount": "8360481b", "a temporary action": "e4c848a1", "absolute words": "95709124", "academic qualifications": "d718f5cf", "acidification": "c1a32355", "acknowledge a counter-argument": "3baaf6f7", "across": "c5570472", "adaptable": "086172d2", "addictive": "1d39f9b5", "afterthought": "83808959", "agency": "1d1d5778", "agricultural vocational school": "e573b510", "almost none are recycled": "4e048633", "along": "66c25003", "amateur": "356042d9", "anticipated": "d80b3523", "anxiety": "d3af37c0", "app": "d2a57dc1", "appreciation": "d91d7af7", "as a result": "a8af6a2a", "assignment": "afb7bbeb", "at": "7d0db380", "awareness": "eaae71a4", "awkward": "a6e57e95", "balanced": "b336df69", "believe": "2d46f628", "belonging": "83c6ea90", "bias": "1603f79f", "biodiversity": "31a08738", "blunt": "a4a216eb", "boundaries": "2f0a7eb6", "canoes": "8f0c946f", "careless": "b8382b1e", "catch": "a8982eb2", "chronological": "fddc8cac", "collaborate": "d5d70f7d", "competitive": "14f4aeb5", "compressed": "2b98a4ad", "consensus": "078eb6dc", "consistency": "6ae8e624", "consolidated": "50ccd242", "convenience": "7037a70e", "covered or hidden under water": "a3ac1444", "culinary arts": "f4ab05c8", "curated": "a23683b8", "curator": "8a08422b", "current trends": "09b73790", "cybersecurity": "b03a894e", "degree": "fb81c91e", "derailleur": "29ebf37e", "determination": "d194c61f", "discipline": "07a9c4d6", "disguised": "c6a7d156", "disposable": "dfea5ab7", "done something brave": "e537eb4e", "dopamine": "cd931c1a", "due to": "52240cd4", "during": "bc500dd0", "easily damaged or broken": "65770735", "emissions": "1a87f876", "employability": "58b1a42b", "empower": "926ec060", "encouragement": "96742093", "equips": "06c0a358", "estimate": "94e7e210", "exclusion": "f2c7487f", "exercising": "daa2f865", "exhausted but fulfilled and proud": "05f4125b", "explorer, sportsman and hunter": "3b383c58", "extremely large in size": "da268847", "finish": "3248bc75", "for": "d5566982", "frequency": "fad6c43b", "fulfillment center": "0054553d", "generosity": "22196542", "genuinely": "31e082b0", "going": "f2bab060", "gratitude or thanks": "e837fc59", "greenwashing": "107db12b", "hedging words": "2ef69227", "hope": "8c728e68", "hospitality management": "d66fe242", "hydrogen": "d4ac1478", "hypothetical situations": "951edd5c", "if or whether": "ab7b3ca1", "implicit": "cd1fed5e", "in": "13b5bfe9", "inactive": "19d3894f", "incinerated": "d9155143", "industrial": "eb2a269f", "informal": "3cb1a6da", "informed": "3f6609ba", "inherently": "c8bfdd17", "initiative": "fef418a4", "innovation and community action": "acc16ba6", "intensifier": "dcec6aca", "intensifiers": "8ae524ca", "invisible": "4c4999ac", "landfill": "6a421088", "leftover food": "81cd9dc2", "life skills": "1d73ace8", "logbook": "10272e49", "loyalty": "ea2c0ea1", "luxury": "bc9a3b4a", "marine engineering": "615bf8b0", "mentor": "23cbeacd", "most of": "5b2f586b", "moving from education to employment": "528e9239", "multilingual": "39b54e52", "myth": "9b87b1ff", "non-negotiable": "531f404a", "nudge": "db12a770", "nutrition": "0595a756", "on": "ed2b5c01", "organizing a community recycling campaign": "4e2acdce", "overlook": "10ce6750", "painting": "6a7c1b1d", "participate": "372b694c", "partnership": "a7c78469", "passed gradually": "d0087412", "past states": "4159032d", "peer": "f8fe68b4", "persuasive": "52e66329", "possibility": "d32594b5", "practical skills": "5a5ff282", "protecting digital systems and networks": "552fc182", "pterodactyl": "e2eeeb32", "recommendations": "69c5c1b3", "recycling": "24b2cf6b", "relatively": "e73df760", "renewable": "f477b4c8", "report formally": "7fbeba78", "resilience": "c3262ebf", "resilient": "c8155878", "rhetorical": "ca6ad39a", "scroll": "089b0cdd", "secondhand": "771facdc", "sedentary": "852e346d", "see if it helps": "3e6f1895", "self-criticism": "4c487e40", "self-efficacy": "face0e91", "significant": "c53df31e", "site of memory": "56a95fed", "social comparison": "facc2364", "statement order": "21628f58", "stative": "1d28da37", "stegosaurus": "da1e2bf9", "strong necessity": "31a39fad", "suspicious": "479bb4b7", "sustainability": "ab3b66f2", "sustainable": "49a31dfd", "textile": "8000f614", "that wetland": "1e5c1e1f", "the base verb": "ed7ad64c", "then / at that time": "9556f3c2", "there": "d850f04c", "things considered more important": "7b65029c", "thirteen": "422ecc08", "tiny": "d60cadf1", "to": "01b6e203", "to + base verb": "78457633", "to learn": "5c5a50e7", "to start": "14dcb473", "told": "a336b5d4", "tons": "b036d85d", "transformative": "4806a4ca", "transition from school to work": "11a487aa", "trap": "ca97f68c", "uncertainty": "7b48bdfa", "uncountable nouns": "15f09581", "unreal past situations": "64d89a88", "unseen": "00dfd891", "was discovered": "e3f2577d", "who": "53d670af", "who, which or that": "1889a8c5", "withdraw": "449614e2", "workforce": "4a2125c5"};
+let _spd = "slow";
+try { _spd = localStorage.getItem("s2spd") || "slow"; } catch (e) {}
+let _au = null;
+function playClips(list) {
+  try { if (_au) { _au.pause(); } } catch (e) {}
+  let i = 0;
+  const next = () => {
+    if (i >= list.length) return;
+    _au = new Audio(list[i++]);
+    _au.onended = () => setTimeout(next, 450);
+    _au.onerror = () => {};
+    _au.play().catch(() => {});
+  };
+  next();
+}
 function speak(t){
   try{
     t=String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu," ").replace(/\s*\/\s*/g,", ").replace(/_+|\.{3,}/g," blank ").replace(/\s+/g," ").trim();
     if(!t)return;
-    speechSynthesis.cancel();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const k = AUD[t.toLowerCase()];
+    if (k) { playClips(_spd == "slow" ? ["aud/" + k + "s.mp3", "aud/" + k + "n.mp3"] : ["aud/" + k + "n.mp3"]); return; }
     if(!_V)_V=pickVoice();
     const words=t.split(" ").length;
     const u=new SpeechSynthesisUtterance(t);
     u.lang=(_V&&_V.lang)||"en-US";
     if(_V)u.voice=_V;
-    u.rate=words<=2?0.5:words<=6?0.62:0.72;
+    u.rate=_spd=="slow"?(words<=2?0.5:words<=6?0.62:0.72):(words<=2?0.8:0.9);
     u.pitch=1;u.volume=1;
     setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);
   }catch(e){}
 }
+function spdBtn() {
+  const b = document.createElement("button");
+  b.id = "spdb";
+  b.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:50;border:0;border-radius:24px;padding:10px 14px;font-size:15px;background:#16a34a;color:#fff;box-shadow:0 2px 8px #0003";
+  const up = () => { b.textContent = _spd == "slow" ? "🐢 نطق بطيء" : "🐇 نطق عادي"; };
+  b.onclick = () => { _spd = _spd == "slow" ? "fast" : "slow"; try { localStorage.setItem("s2spd", _spd); } catch (e) {} up(); };
+  up();
+  document.body.appendChild(b);
+}
+window.addEventListener("load", spdBtn);
 const why = (q) => q.x ? `<div class="why">💡 ${esc(q.x)}</div>` : "";
 function sv() {
   try {
