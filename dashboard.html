@@ -43,7 +43,7 @@ function show(){
    var mx=Math.max.apply(null,s.daily.map(function(d){return d.secs}).concat([1]));
    h+='<div class="sub">وقت المذاكرة آخر 14 يوم</div><div class="ch">'+s.daily.map(function(d){return'<div title="'+d.day+' · '+fmt(d.secs)+'" style="height:'+Math.max(4,d.secs/mx*100)+'%"></div>'}).join("")+'</div></div>'});
  }else{
-  var SRC=tab==2?R.solved:R.wrong;var names=R.students.map(function(s){return s.student}),subs={};SRC.forEach(function(w){subs[w.subj]=1});
+  var SRC=tab==2?R.solved.filter(function(w){return w.ok}):R.wrong.filter(function(w){return !w.fixed});var names=R.students.map(function(s){return s.student}),subs={};SRC.forEach(function(w){subs[w.subj]=1});
   h+='<div class="f"><select id="fs"><option value="">كل الطلاب</option>'+names.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><select id="fj"><option value="">كل المواد</option>'+Object.keys(subs).map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select></div><div class="card" id="wl"></div>';
  }
  $("m").innerHTML=h;
