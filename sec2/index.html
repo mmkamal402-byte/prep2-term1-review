@@ -243,7 +243,7 @@ function playClips(list) {
 }
 function speak(t){
   try{
-    t=String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu," ").replace(/\s*\/\s*/g,", ").replace(/_+|\.{3,}/g," blank ").replace(/\s+/g," ").trim();
+    t=String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu," ").replace(/\s*\/\s*/g,", ").replace(/_+|\.{3,}/g," ").replace(/\s+/g," ").trim();
     if(!t)return;
     try { speechSynthesis.cancel(); } catch (e) {}
     const k = AUD[t.toLowerCase()];
@@ -484,7 +484,7 @@ function practice() {
       fb.innerHTML = `<div class="ans ${en ? "en" : ""}" style="${ok ? "" : "background:var(--badbg);border-color:var(--bad)"}">${ok ? '<b style="color:#16a34a">إجابة صحيحة ✓</b> ' + pick(OKM) : '<b style="color:#dc2626">إجابة خاطئة ✗</b> ' + pick(NOM)}${extra || ""}${why(q)}</div>`;
     };
     const sp = c.querySelector(".spk");
-    if (sp) sp.onclick = () => speak(q.q.replace(/_+|\.{3,}/g, "blank"));
+    if (sp) sp.onclick = () => speak(q.q.replace(/_+|\.{3,}/g, " "));
     if (q.t == "a") {
       const r = c.querySelector(".rev");
       r.onclick = () => {
