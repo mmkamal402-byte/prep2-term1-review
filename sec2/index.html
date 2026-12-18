@@ -235,7 +235,7 @@ function speak(t){
     const u=new SpeechSynthesisUtterance(t);
     u.lang=(_V&&_V.lang)||"en-US";
     if(_V)u.voice=_V;
-    u.rate=words<=2?0.7:words<=6?0.8:0.88;
+    u.rate=words<=2?0.5:words<=6?0.62:0.72;
     u.pitch=1;u.volume=1;
     setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);
   }catch(e){}
