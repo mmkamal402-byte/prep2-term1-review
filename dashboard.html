@@ -15,8 +15,9 @@ input,select{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:10px
 .ch{display:flex;align-items:flex-end;gap:3px;height:50px;margin-top:6px}.ch div{flex:1;background:#5eead4;border-radius:3px 3px 0 0;min-height:2px}
 .w{border-top:1px solid #e2e8f0;padding:10px 0;font-size:15px}.w .a{color:#15803d;font-size:14px;margin-top:3px}.w .m{color:#64748b;font-size:12px}
 .f{display:flex;gap:8px;margin-bottom:10px}h3{margin:16px 0 8px}.tab{display:flex;gap:8px;margin-bottom:12px}.tab button{flex:1;padding:10px;border:0;border-radius:10px;background:#e2e8f0;font-size:16px}.tab .on{background:#0d9488;color:#fff}
+.gs{display:flex;background:#fff3;border-radius:10px;padding:3px}.gs button{background:transparent;border:0;color:#fff;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit}.gs button.on{background:#fff;color:#0d9488}
 </style></head><body>
-<header><span>📊 متابعة تانية إعدادي</span><button id="rf" style="display:none">تحديث</button></header>
+<header><span>📊 المتابعة</span><span class="gs"><button id="g2">٢ إعدادي</button><button id="g3">٣ إعدادي</button></span><button id="rf" style="display:none">تحديث</button></header>
 <main id="m"><div class="login"><div style="font-weight:700;margin-bottom:10px">كلمة المرور</div><input id="pw" type="password"><button class="btn" id="go">دخول</button><div id="er" style="color:#dc2626;margin-top:8px"></div></div></main>
 <script>
 var U="https://nyfronxhazbqohavflvk.supabase.co/rest/v1/rpc/get_report",K="sb_publishable_BHTJOhREcPmJhlEAkIBMlQ_z9eGnMW0",R=null,tab=0;
@@ -48,12 +49,14 @@ function show(){
  $("m").innerHTML=h;
  if(tab){var upd=function(){var a=$("fs").value,b=$("fj").value,l=SRC.filter(function(w){return(!a||w.student==a)&&(!b||w.subj==b)});$("wl").innerHTML=l.length?l.map(function(w){return'<div class="w">'+esc(w.qtext)+'<div class="a">✔ '+esc(w.qans)+'</div><div class="m">'+((tab==2?w.ok:w.fixed)?(tab==2?'✔ صح · ':'✔ اتصلّح · '):'✘ لسه غلط · ')+(w.times_wrong?'غلط '+w.times_wrong+' مرة من '+w.tries:'محاولات: '+w.tries)+' · '+esc(w.student)+' · '+esc(w.subj)+' · '+esc(w.sec)+' · '+ago(w.ts)+'</div></div>'}).join(""):"مفيش أسئلة."};$("fs").onchange=$("fj").onchange=upd;upd()}
 }
-var G3=/dashboard3/.test(location.pathname),SFX=" · ٣ إعدادي";
+var G3=location.hash=="#3"||/dashboard3/.test(location.pathname),SFX=" · ٣ إعدادي",RAW=null;
 function isG3(n){return String(n||"").slice(-SFX.length)==SFX}
 function only(r){var k=function(x){return G3?isG3(x.student):!isG3(x.student)};["students","wrong","solved"].forEach(function(f){r[f]=(r[f]||[]).filter(k)});if(G3)["students","wrong","solved"].forEach(function(f){r[f].forEach(function(x){x.student=x.student.slice(0,-SFX.length)})});return r}
-function enter(p){load(p).then(function(r){R=only(r);try{sessionStorage.setItem("dp",p)}catch(e){}$("rf").style.display="";show()}).catch(function(){$("er").textContent="كلمة المرور غلط";try{sessionStorage.removeItem("dp")}catch(e){}})}
+function setG(g){G3=g;try{history.replaceState(null,"",g?"#3":"#2")}catch(e){}document.title=g?"متابعة تالتة إعدادي":"متابعة تانية إعدادي";$("g2").className=g?"":"on";$("g3").className=g?"on":"";if(RAW){R=only(JSON.parse(JSON.stringify(RAW)));show()}}
+function enter(p){load(p).then(function(r){RAW=r;R=only(JSON.parse(JSON.stringify(r)));try{sessionStorage.setItem("dp",p)}catch(e){}$("rf").style.display="";show()}).catch(function(){$("er").textContent="كلمة المرور غلط";try{sessionStorage.removeItem("dp")}catch(e){}})}
 $("go").onclick=function(){enter($("pw").value)};$("pw").onkeydown=function(e){if(e.key=="Enter")enter($("pw").value)};
-$("rf").onclick=function(){load(sessionStorage.getItem("dp")).then(function(r){R=r;show()})};
+$("rf").onclick=function(){load(sessionStorage.getItem("dp")).then(function(r){RAW=r;R=only(JSON.parse(JSON.stringify(r)));show()})};
+$("g2").onclick=function(){setG(false)};$("g3").onclick=function(){setG(true)};setG(G3);
 try{var sp=sessionStorage.getItem("dp");if(sp)enter(sp)}catch(e){}
 </script><style>
 .sum{display:flex;gap:8px;margin-bottom:12px}.sum div{flex:1;background:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:#64748b;box-shadow:0 1px 3px #0001}.sum b{display:block;font-size:22px;color:#0f172a}
