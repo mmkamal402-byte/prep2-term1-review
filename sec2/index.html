@@ -214,15 +214,31 @@ function chkBd() {
     }
   });
 }
-function speak(t) {
-  try {
+let _V=null;
+function pickVoice(){
+  try{
+    const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+    if(!vs.length)return null;
+    const pri=[/Google US English/i,/Samantha/i,/Aaron|Ava|Allison|Zoe|Nicky|Evan/i,/Natural|Online/i,/Google UK English Female/i,/Daniel|Karen|Moira/i];
+    for(const p of pri){const v=vs.find(v=>p.test(v.name)&&/en[-_](US|GB)/i.test(v.lang));if(v)return v;}
+    return vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];
+  }catch(e){return null}
+}
+try{speechSynthesis.onvoiceschanged=()=>{_V=pickVoice()}}catch(e){}
+function speak(t){
+  try{
+    t=String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu," ").replace(/\s*\/\s*/g,", ").replace(/_+|\.{3,}/g," blank ").replace(/\s+/g," ").trim();
+    if(!t)return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = "en-US";
-    u.rate = 0.9;
-    speechSynthesis.speak(u);
-  } catch (e) {
-  }
+    if(!_V)_V=pickVoice();
+    const words=t.split(" ").length;
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang=(_V&&_V.lang)||"en-US";
+    if(_V)u.voice=_V;
+    u.rate=words<=2?0.7:words<=6?0.8:0.88;
+    u.pitch=1;u.volume=1;
+    setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);
+  }catch(e){}
 }
 const why = (q) => q.x ? `<div class="why">💡 ${esc(q.x)}</div>` : "";
 function sv() {
@@ -436,6 +452,7 @@ function practice() {
       fb.innerHTML = `<div class="ans" style="${ok ? "" : "background:var(--badbg);border-color:var(--bad)"}">${ok ? "إجابة صحيحة ✓" : "إجابة خاطئة ✗"}<br><small>${left ? "الإجابة الصحيحة والشرح هيظهروا بعد ما تخلّص الدرس كامل (باقي " + left + " سؤال في «" + esc(q.s) + "»)" : "خلّصت الدرس ✓ المراجعة تحت 👇"}</small></div>`;
     };
     const fbk = (ok, extra) => {
+      if (en && typeof q.a == "string" && q.a.split(" ").length <= 5) setTimeout(() => speak(q.a), 400);
       fb.innerHTML = `<div class="ans ${en ? "en" : ""}" style="${ok ? "" : "background:var(--badbg);border-color:var(--bad)"}">${ok ? '<b style="color:#16a34a">إجابة صحيحة ✓</b> ' + pick(OKM) : '<b style="color:#dc2626">إجابة خاطئة ✗</b> ' + pick(NOM)}${extra || ""}${why(q)}</div>`;
     };
     const sp = c.querySelector(".spk");
