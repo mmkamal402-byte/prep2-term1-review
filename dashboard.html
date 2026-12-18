@@ -20,6 +20,7 @@ input,select{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:10px
 <header><span>📊 المتابعة</span><span class="gs"><button id="g2">٢ إعدادي</button><button id="g3">٣ إعدادي</button></span><button id="rf" style="display:none">تحديث</button></header>
 <main id="m"><div class="login"><div style="font-weight:700;margin-bottom:10px">كلمة المرور</div><input id="pw" type="password"><button class="btn" id="go">دخول</button><div id="er" style="color:#dc2626;margin-top:8px"></div></div></main>
 <script>
+var TOT={"g2": {"العربي": 510, "الدراسات": 383, "العلوم": 820, "الإنجليزي": 1207, "الرياضيات": 768}, "g3": {"العربي": 258, "الدراسات": 337, "العلوم": 424, "الإنجليزي": 433, "الرياضيات": 476}};
 var U="https://nyfronxhazbqohavflvk.supabase.co/rest/v1/rpc/get_report",K="sb_publishable_BHTJOhREcPmJhlEAkIBMlQ_z9eGnMW0",R=null,tab=0;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -68,6 +69,7 @@ try{var sp=sessionStorage.getItem("dp");if(sp)enter(sp)}catch(e){}
 .pc{font-weight:800;font-size:17px;padding:4px 10px;border-radius:10px}
 .sd{display:none;padding:0 14px 14px;border-top:1px solid #f1f5f9}.st.open .sd{display:block}
 .sb{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}.sb span{width:72px}.sb .bar{flex:1;margin:0}.sb em{font-style:normal;width:38px;text-align:left;font-weight:700}
+.sx{margin-top:12px;padding:10px 12px;background:#f8fafc;border-radius:12px}.sxh{display:flex;justify-content:space-between;align-items:center;font-size:14px}.sxh span{color:#475569}.sxh small{color:#94a3b8}.sxb{display:flex;height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:8px 0 6px}.sxb i{display:block;height:100%}.sxl{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
 .wk{margin-top:12px;background:#fef2f2;color:#991b1b;border-radius:10px;padding:8px 10px;font-size:13px}
 </style>
 <script>
@@ -79,7 +81,9 @@ var _show=show;show=function(){if(tab){_show();return}
   var g={};(R.solved||[]).forEach(function(w){if(w.student!=s.student)return;var k=w.sec;var q=g[k]=g[k]||{sec:w.sec,n:0,b:0};q.n++;if(!w.ok)q.b++});
   var wk=Object.keys(g).map(function(k){return g[k]}).filter(function(q){return q.n>=3&&q.b}).sort(function(a,b){return b.b/b.n-a.b/a.n})[0];
   h+='<div class="st" id="st'+ix+'"><div class="sh" onclick="this.parentNode.classList.toggle(\'open\')"><div class="av">'+esc(s.student.trim()[0]||"?")+'<i style="background:'+(on?'#22c55e':old?'#ef4444':'#cbd5e1')+'"></i></div><div class="sn"><b>'+esc(s.student)+'</b><small>'+(on?'ذاكر النهارده '+fmt(s.secs_today):'آخر دخول '+ago(s.last_seen))+' · '+t+' سؤال</small></div><div class="pc" style="color:'+col(p)+';background:'+col(p)+'1a">'+p+'%</div></div><div class="sd">';
-  s.subjects.forEach(function(x){var q=Math.round(x.ok/x.n*100);h+='<div class="sb"><span>'+esc(x.subj)+'</span><div class="bar"><i style="width:'+q+'%;background:'+col(q)+'"></i></div><em style="color:'+col(q)+'">'+q+'%</em></div>'});
+  var TT=TOT[G3?"g3":"g2"],IC={"العربي":"📖","الدراسات":"🌍","العلوم":"🔬","الإنجليزي":"🔤","الرياضيات":"➗"},bys={};s.subjects.forEach(function(x){bys[x.subj]=x});
+  Object.keys(TT).forEach(function(n){var x=bys[n]||{n:0,ok:0},T=TT[n],ok=x.ok,bad=x.n-x.ok,rem=Math.max(0,T-x.n),pd=Math.round(x.n/T*100);
+   h+='<div class="sx"><div class="sxh"><b>'+IC[n]+' '+esc(n)+'</b><span>حلّ <b>'+x.n+'</b> من '+T+' <small>('+pd+'%)</small></span></div><div class="sxb"><i style="width:'+(ok/T*100)+'%;background:#22c55e"></i><i style="width:'+(bad/T*100)+'%;background:#ef4444"></i></div><div class="sxl"><span style="color:#16a34a">✔ '+ok+' صح</span><span style="color:#dc2626">✘ '+bad+' غلط</span><span style="color:#64748b">⏳ '+rem+' متبقي</span></div></div>'});
   if(wk)h+='<div class="wk">🎯 أضعف درس: '+esc(wk.sec)+' ('+wk.b+' غلط من '+wk.n+')</div>';
   h+='</div></div>'});
  $("m").innerHTML=h};
