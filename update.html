@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحديث التطبيق</title>
+<body style="font-family:system-ui;text-align:center;padding:40px 20px;background:#f0fdfa;color:#134e4a">
+<h2>🔄 جاري تحديث التطبيق...</h2><p id="m">استنى لحظة</p>
+<script>
+(async()=>{try{const r=await navigator.serviceWorker.getRegistrations();for(const x of r)await x.unregister();const k=await caches.keys();for(const c of k)await caches.delete(c)}catch(e){}
+document.getElementById("m").textContent="تم ✅ جاري الفتح";setTimeout(()=>location.replace("index.html?u="+Date.now()),900)})();
+</script></body></html>
