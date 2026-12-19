@@ -19,7 +19,7 @@ input,select{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:10px
 </style></head><body>
 <header><span>📊 المتابعة</span><span class="gs"><button id="g2">٢ إعدادي</button><button id="g3">٣ إعدادي</button><button id="gs">٢ ثانوي</button></span><span style="display:flex;gap:6px"><button id="rf" style="display:none">تحديث</button><button id="lo" style="display:none">خروج</button></span></header>
 <main id="m"><div class="login"><div style="font-weight:700;margin-bottom:10px">كلمة المرور</div><form id="lf" onsubmit="return false"><input type="text" name="username" value="المتابعة" autocomplete="username" style="display:none"><input id="pw" type="password" name="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:15px"><input type="checkbox" id="rm" checked style="width:20px;height:20px">حفظ كلمة المرور</label><button class="btn" id="go" type="submit">دخول</button></form><div id="er" style="color:#dc2626;margin-top:8px"></div></div></main>
-<script>var VER="20261219b";try{fetch("dashboard.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var VER="([^"]+)"/);if(m&&m[1]!=VER&&sessionStorage.getItem("vtry")!=m[1]){sessionStorage.setItem("vtry",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}</script>
+<script>var VER="20261219c";try{fetch("dashboard.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var VER="([^"]+)"/);if(m&&m[1]!=VER&&sessionStorage.getItem("vtry")!=m[1]){sessionStorage.setItem("vtry",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}</script>
 <script>
 var TOT={"g2": {"العربي": 510, "الدراسات": 383, "العلوم": 820, "الإنجليزي": 1207, "الرياضيات": 768}, "s2": {"العربي": 685, "التاريخ": 520, "الإنجليزي": 779, "الفيزياء": 748}, "g3": {"العربي": 258, "الدراسات": 337, "العلوم": 424, "الإنجليزي": 433, "الرياضيات": 470}};
 var U="https://nyfronxhazbqohavflvk.supabase.co/rest/v1/rpc/get_report",K="sb_publishable_BHTJOhREcPmJhlEAkIBMlQ_z9eGnMW0",R=null,tab=0;
@@ -30,7 +30,7 @@ function fmt(s){s=+s||0;var h=Math.floor(s/3600),m=Math.round(s%3600/60);return 
 function ago(t){var d=(Date.now()-new Date(t))/6e4;if(d<2)return"دلوقتي";if(d<60)return"من "+Math.round(d)+" دقيقة";if(d<1440)return"من "+Math.round(d/60)+" ساعة";return"من "+Math.round(d/1440)+" يوم"}
 function col(p){return p>=80?"#16a34a":p>=60?"#f59e0b":"#dc2626"}
 function show(){
- var h=schBar()+'<div class="tab"><button class="'+(tab==0?'on':'')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab==1?'on':'')+'" onclick="tab=1;show()">الأخطاء</button><button class="'+(tab==2?'on':'')+'" onclick="tab=2;show()">المحلولة</button></div>';
+ var h=schBar()+'<div class="tab"><button class="'+(tab==0?'on':'')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab==1?'on':'')+'" onclick="tab=1;show()">الأخطاء</button><button class="'+(tab==2?'on':'')+'" onclick="tab=2;show()">المحلولة</button><button class="'+(tab==3?'on':'')+'" onclick="tab=3;show()">⚔️ التحديات</button></div>';
  if(!tab){
   if(!R.students.length)h+='<div class="card">لسه مفيش طلاب دخلوا.</div>';
   R.students.forEach(function(s){
@@ -77,8 +77,16 @@ try{var sp=sessionStorage.getItem("dp")||localStorage.getItem("dpw");if(sp)enter
 .wk{margin-top:12px;background:#fef2f2;color:#991b1b;border-radius:10px;padding:8px 10px;font-size:13px}
 </style>
 <script>
-var _show=show;show=function(){if(tab){_show();return}
- var h=schBar()+'<div class="tab"><button class="on" onclick="tab=0;show()">الطلاب</button><button onclick="tab=1;show()">الأخطاء</button><button onclick="tab=2;show()">المحلولة</button></div>';
+var _show=show;var SJ={arabic:"العربي",english:"الإنجليزي",math:"الرياضيات",social:"الدراسات",science:"العلوم",history:"التاريخ",physics:"الفيزياء"};
+function showCh(){var C=(RAW&&RAW.challenges)||[],h=schBar()+'<div class="tab"><button onclick="tab=0;show()">الطلاب</button><button onclick="tab=1;show()">الأخطاء</button><button onclick="tab=2;show()">المحلولة</button><button class="on" onclick="tab=3;show()">⚔️ التحديات</button></div>';
+ var pl={};C.forEach(function(c){c.results.forEach(function(r){pl[r.player]=1})});
+ h+='<div class="sum"><div><b>'+C.length+'</b>تحدي</div><div><b>'+Object.keys(pl).length+'</b>لاعب</div><div><b>'+C.filter(function(c){return c.results.length}).length+'</b>اتلعب</div></div>';
+ if(!C.length)h+='<div class="card">لسه محدش عمل تحدي.</div>';
+ C.forEach(function(c){var best={},cnt={};c.results.forEach(function(r){cnt[r.player]=(cnt[r.player]||0)+1;var o=best[r.player];if(!o||r.score>o.score||(r.score==o.score&&r.secs<o.secs))best[r.player]=r});var rs=Object.keys(best).map(function(k){return best[k]}).sort(function(a,b){return b.score-a.score||a.secs-b.secs});
+  h+='<div class="card"><div class="nm">كود '+esc(c.code)+' · '+esc(SJ[c.subj]||c.subj)+'</div><div class="sub">بدأه '+esc(c.creator||"")+' · '+ago(c.created_at)+'</div>'+(rs.length?rs.map(function(r,n){return'<div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #e2e8f0"><span>'+(["🥇","🥈","🥉"][n]||"")+' '+esc(r.player)+' <small>('+cnt[r.player]+' محاولة)</small></span><b>'+r.score+'/'+r.total+' · '+r.secs+'ث</b></div>'}).join(""):'<div class="sub">لسه محدش لعبه.</div>')+'</div>'});
+ $("m").innerHTML=h}
+var _show=show;show=function(){if(tab==3){showCh();return}if(tab){_show();return}
+ var h=schBar()+'<div class="tab"><button class="on" onclick="tab=0;show()">الطلاب</button><button onclick="tab=1;show()">الأخطاء</button><button onclick="tab=2;show()">المحلولة</button><button onclick="tab=3;show()">⚔️ التحديات</button></div>';
  var S=R.students,today=0,T=0,O=0;S.forEach(function(s){if(s.secs_today>0)today++;s.subjects.forEach(function(x){T+=x.n;O+=x.ok})});
  h+='<div class="sum"><div><b>'+S.length+'</b>طالب</div><div><b>'+today+'</b>ذاكر النهارده</div><div><b>'+(T?Math.round(O/T*100):0)+'%</b>متوسط الصح</div></div>';
  var AL=[];S.forEach(function(s){var n=0;s.subjects.forEach(function(x){n+=x.n});var d=Math.floor((Date.now()-new Date(s.last_seen))/864e5);if(n==0)AL.push([s.student,"دخل ومحلّش أي سؤال"]);else if(d>=2)AL.push([s.student,"غايب من "+d+" أيام"])});
