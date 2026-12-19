@@ -29,7 +29,7 @@ function fmt(s){s=+s||0;var h=Math.floor(s/3600),m=Math.round(s%3600/60);return 
 function ago(t){var d=(Date.now()-new Date(t))/6e4;if(d<2)return"دلوقتي";if(d<60)return"من "+Math.round(d)+" دقيقة";if(d<1440)return"من "+Math.round(d/60)+" ساعة";return"من "+Math.round(d/1440)+" يوم"}
 function col(p){return p>=80?"#16a34a":p>=60?"#f59e0b":"#dc2626"}
 function show(){
- var h='<div class="tab"><button class="'+(tab==0?'on':'')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab==1?'on':'')+'" onclick="tab=1;show()">الأخطاء</button><button class="'+(tab==2?'on':'')+'" onclick="tab=2;show()">المحلولة</button></div>';
+ var h=schBar()+'<div class="tab"><button class="'+(tab==0?'on':'')+'" onclick="tab=0;show()">الطلاب</button><button class="'+(tab==1?'on':'')+'" onclick="tab=1;show()">الأخطاء</button><button class="'+(tab==2?'on':'')+'" onclick="tab=2;show()">المحلولة</button></div>';
  if(!tab){
   if(!R.students.length)h+='<div class="card">لسه مفيش طلاب دخلوا.</div>';
   R.students.forEach(function(s){
@@ -52,8 +52,10 @@ function show(){
 }
 var G3=location.hash=="#3"||/dashboard3/.test(location.pathname),GS=location.hash=="#S",SFX=" · ٣ إعدادي",SFS=" · ٢ ثانوي",RAW=null;
 function isG3(n){return String(n||"").slice(-SFX.length)==SFX}function isGS(n){return String(n||"").slice(-SFS.length)==SFS}
-function only(r){var k=function(x){return GS?isGS(x.student):G3?isG3(x.student):!isG3(x.student)&&!isGS(x.student)};["students","wrong","solved"].forEach(function(f){r[f]=(r[f]||[]).filter(k)});if(G3||GS){var L=(GS?SFS:SFX).length;["students","wrong","solved"].forEach(function(f){r[f].forEach(function(x){x.student=x.student.slice(0,-L)})})}return r}
-function setG(g){GS=g==="S";G3=g===true;window.SEL="";try{history.replaceState(null,"",GS?"#S":G3?"#3":"#2")}catch(e){}document.title=GS?"متابعة تانية ثانوي":G3?"متابعة تالتة إعدادي":"متابعة تانية إعدادي";$("g2").className=(G3||GS)?"":"on";$("g3").className=G3?"on":"";$("gs").className=GS?"on":"";if(RAW){R=only(JSON.parse(JSON.stringify(RAW)));show()}}
+function only(r){var k=function(x){return GS?isGS(x.student):G3?isG3(x.student):!isG3(x.student)&&!isGS(x.student)};["students","wrong","solved"].forEach(function(f){r[f]=(r[f]||[]).filter(k)});if(G3||GS){var L=(GS?SFS:SFX).length;["students","wrong","solved"].forEach(function(f){r[f].forEach(function(x){x.student=x.student.slice(0,-L)})})}var sc={};r.students.forEach(function(x){var q=String(x.school||"").trim();if(q)sc[q]=1});window.SCHS=Object.keys(sc).sort();if(window.SCH&&sc[window.SCH]){var nm={};r.students=r.students.filter(function(x){var ok=String(x.school||"").trim()==window.SCH;if(ok)nm[x.student]=1;return ok});["wrong","solved"].forEach(function(f){r[f]=(r[f]||[]).filter(function(x){return nm[x.student]})})}else window.SCH="";return r}
+function schBar(){return (window.SCHS&&window.SCHS.length?'<div class="f" style="margin-bottom:8px"><select onchange="setSch(this.value)"><option value="">كل المدارس ('+window.SCHS.length+')</option>'+window.SCHS.map(function(n){return'<option'+(n==window.SCH?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select></div>':'')}
+function setSch(v){window.SCH=v;window.SEL="";if(RAW){R=only(JSON.parse(JSON.stringify(RAW)));show()}}
+function setG(g){GS=g==="S";G3=g===true;window.SEL="";window.SCH="";try{history.replaceState(null,"",GS?"#S":G3?"#3":"#2")}catch(e){}document.title=GS?"متابعة تانية ثانوي":G3?"متابعة تالتة إعدادي":"متابعة تانية إعدادي";$("g2").className=(G3||GS)?"":"on";$("g3").className=G3?"on":"";$("gs").className=GS?"on":"";if(RAW){R=only(JSON.parse(JSON.stringify(RAW)));show()}}
 var PW="";function enter(p){PW=p;load(p).then(function(r){RAW=r;R=only(JSON.parse(JSON.stringify(r)));try{sessionStorage.setItem("dp",p);if(!$("rm")||$("rm").checked)localStorage.setItem("dpw",p)}catch(e){}$("rf").style.display="";$("lo").style.display="";show()}).catch(function(){$("er").textContent="كلمة المرور غلط";try{sessionStorage.removeItem("dp");localStorage.removeItem("dpw")}catch(e){}})}
 $("go").onclick=function(){enter($("pw").value)};
 $("lo").onclick=function(){if(!confirm("خروج ومسح كلمة المرور المحفوظة؟"))return;try{localStorage.removeItem("dpw");sessionStorage.removeItem("dp")}catch(e){}location.reload()};
@@ -75,7 +77,7 @@ try{var sp=sessionStorage.getItem("dp")||localStorage.getItem("dpw");if(sp)enter
 </style>
 <script>
 var _show=show;show=function(){if(tab){_show();return}
- var h='<div class="tab"><button class="on" onclick="tab=0;show()">الطلاب</button><button onclick="tab=1;show()">الأخطاء</button><button onclick="tab=2;show()">المحلولة</button></div>';
+ var h=schBar()+'<div class="tab"><button class="on" onclick="tab=0;show()">الطلاب</button><button onclick="tab=1;show()">الأخطاء</button><button onclick="tab=2;show()">المحلولة</button></div>';
  var S=R.students,today=0,T=0,O=0;S.forEach(function(s){if(s.secs_today>0)today++;s.subjects.forEach(function(x){T+=x.n;O+=x.ok})});
  h+='<div class="sum"><div><b>'+S.length+'</b>طالب</div><div><b>'+today+'</b>ذاكر النهارده</div><div><b>'+(T?Math.round(O/T*100):0)+'%</b>متوسط الصح</div></div>';
  var AL=[];S.forEach(function(s){var n=0;s.subjects.forEach(function(x){n+=x.n});var d=Math.floor((Date.now()-new Date(s.last_seen))/864e5);if(n==0)AL.push([s.student,"دخل ومحلّش أي سؤال"]);else if(d>=2)AL.push([s.student,"غايب من "+d+" أيام"])});
